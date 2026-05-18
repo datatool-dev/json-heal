@@ -1,0 +1,2 @@
+First object: {"a":1}
+Second object: {"b":2}

@@ -1,0 +1,14 @@
+{
+  "id": "stackoverflow-trailing-comma-object",
+  "source": "stackoverflow",
+  "sourceUrl": "https://stackoverflow.com/questions/23705304/can-json-loads-ignore-trailing-commas",
+  "description": "Stack Overflow example of a JSON object that breaks only because of a trailing comma on the final property.",
+  "category": "trailing-comma",
+  "input": "{\n  \"key1\": \"value1\",\n  \"key2\": \"value2\",\n}",
+  "expected": {
+    "key1": "value1",
+    "key2": "value2"
+  },
+  "shouldFail": false,
+  "verified": false
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@datatool/json-heal",
+  "version": "1.0.0",
+  "description": "Safe JSON repair — beats jsonrepair on the benchmark: 0 unsafe repairs, 0 valid-but-wrong outputs. Built for LLM output and runs anywhere.",
+  "keywords": [
+    "json",
+    "repair",
+    "heal",
+    "parse",
+    "llm-output",
+    "jsonrepair-alternative"
+  ],
+  "license": "MIT",
+  "author": "Gregory Collins",
+  "homepage": "https://datatool.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datatool-dev/json-heal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/datatool-dev/json-heal/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "github-codex-bare-object-schema-output",
+  "source": "github",
+  "sourceUrl": "https://github.com/openai/codex/issues/15451",
+  "description": "Codex issue showing schema-constrained output degrading into a bare object without braces or commas when tools are enabled.",
+  "category": "llm-mixed",
+  "input": "status: \"UNSURE\"\nscore: 6.5",
+  "expected": {
+    "status": "UNSURE",
+    "score": 6.5
+  },
+  "shouldFail": false,
+  "verified": false
+}

@@ -1,0 +1,3 @@
+{"team":"alpha","score":9}
+- winner: alpha
+- confidence: high

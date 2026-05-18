@@ -1,0 +1,14 @@
+{
+  "id": "stackoverflow-unquoted-keys",
+  "source": "stackoverflow",
+  "sourceUrl": "https://stackoverflow.com/questions/4210160/safely-parsing-a-json-string-with-unquoted-keys",
+  "description": "Stack Overflow example of JavaScript-style object syntax with unquoted keys used where strict JSON is expected.",
+  "category": "syntax",
+  "input": "{name:\"hello\", age:\"23\"}",
+  "expected": {
+    "name": "hello",
+    "age": "23"
+  },
+  "shouldFail": false,
+  "verified": false
+}

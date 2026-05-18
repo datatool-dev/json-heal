@@ -1,0 +1,3 @@
+Answer:
+{"team":"alpha","score":9}
+Explanation: alpha won.

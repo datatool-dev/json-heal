@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-05-18T21:41:21.827Z",
+  "commit": "bd252bf",
+  "corpus": {
+    "totalCases": 52,
+    "fixtureCases": 18,
+    "generatedCases": 34,
+    "realWorldCases": 5,
+    "syntheticCases": 47,
+    "llmCases": 42,
+    "safeFailureCases": 10
+  },
+  "ours": {
+    "correctRepairs": 35,
+    "correctTotal": 45,
+    "correctSafeFailures": 10,
+    "totalScore": 45,
+    "llmScore": 37,
+    "llmTotal": 42,
+    "unsafeRepairs": 0,
+    "validButWrong": 0,
+    "invalidOutputs": 0,
+    "regressions": 0
+  },
+  "jsonrepair": {
+    "correctRepairs": 31,
+    "correctTotal": 34,
+    "correctSafeFailures": 3,
+    "totalScore": 0,
+    "llmScore": -7,
+    "llmTotal": 42,
+    "unsafeRepairs": 7,
+    "validButWrong": 17,
+    "invalidOutputs": 0
+  },
+  "headToHead": {
+    "wins": 17,
+    "losses": 4,
+    "winCaseIds": [
+      "markdown-fence-with-language",
+      "mixed-array-in-fence",
+      "mixed-json-plus-explanation",
+      "mixed-json-plus-bullets",
+      "unsafe-no-json-present",
+      "unsafe-badly-mangled-string",
+      "unsafe-missing-value",
+      "unsafe-unclosed-string-and-structure",
+      "markdown-prose-before",
+      "markdown-prose-after",
+      "markdown-json-label",
+      "markdown-array-prose-before",
+      "mixed-model-object-answer",
+      "mixed-report-with-prefix",
+      "unsafe-trailing-comma-missing-value",
+      "unsafe-double-comma-array",
+      "reddit-trailing-comma-array-unsafe"
+    ],
+    "lossCaseIds": [
+      "syntax-trailing-comma-object",
+      "syntax-trailing-comma-array",
+      "struct-report-tail-truncated",
+      "stackoverflow-trailing-comma-object"
+    ],
+    "wonCategories": [
+      "llm-mixed-output",
+      "markdown-wrappers",
+      "unsafe-ambiguous"
+    ],
+    "lostCategories": [
+      "common-syntax-damage",
+      "structural-damage"
+    ]
+  },
+  "reporting": {
+    "repairAccuracyRate": 0.8654,
+    "safeFailureRate": 1,
+    "unsafeRepairRate": 0,
+    "llmSuccessRate": 0.881,
+    "realWorldSuccessRate": 0.6,
+    "baselineDelta": 45
+  },
+  "marketing": {
+    "claims": [
+      "45/52 correct outcomes on the current benchmark corpus",
+      "88.1% LLM-style success rate on benchmark cases",
+      "60.0% success rate on real-world fixture cases",
+      "0 unsafe repairs on the current corpus",
+      "0 regressions on already-valid JSON",
+      "Outscored jsonrepair by 45 points on this corpus"
+    ]
+  }
+}

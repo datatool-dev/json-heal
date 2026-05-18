@@ -1,0 +1,17 @@
+{
+  "user": {
+    "name": "Ada",
+    "prefs": {
+      "theme": "dark"
+    }
+  },
+  "items": [
+    {
+      "id": 1
+    },
+    {
+      "id": 2
+    }
+  ],
+  "summary": "line 1\nline 2"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "reddit-trailing-comma-array-unsafe",
+  "source": "reddit",
+  "sourceUrl": "https://www.reddit.com/r/learnjavascript/comments/cq187f/trailing_comma_error_on_last_json_array_entry/",
+  "description": "Reddit example of an array-shaped payload with a trailing comma and unquoted values, which makes the intended JSON ambiguous.",
+  "category": "unsafe",
+  "input": "[\n  {Name: Bob},\n  {Name: Sarah},\n  {Name: James},\n]",
+  "expected": null,
+  "shouldFail": true,
+  "verified": false
+}

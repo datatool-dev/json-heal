@@ -1,0 +1,4 @@
+The model returned:
+```javascript
+{foo: "bar", done: True}
+```

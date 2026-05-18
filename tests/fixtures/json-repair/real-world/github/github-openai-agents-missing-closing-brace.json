@@ -1,0 +1,13 @@
+{
+  "id": "github-openai-agents-missing-closing-brace",
+  "source": "github",
+  "sourceUrl": "https://github.com/openai/openai-agents-python/issues/2061",
+  "description": "OpenAI Agents Python issue showing invalid tool arguments stored with a missing closing brace.",
+  "category": "truncation",
+  "input": "{\"format\":\"%Y-%m-%d %H:%M:%S\"",
+  "expected": {
+    "format": "%Y-%m-%d %H:%M:%S"
+  },
+  "shouldFail": false,
+  "verified": false
+}
