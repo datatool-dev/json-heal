@@ -26,17 +26,35 @@ Where `jsonrepair` is still stronger: trailing-comma repair in plain malformed o
 
 Reproduce it yourself: [`artifacts/json-repair/latest.json`](https://github.com/datatool-dev/json-heal/blob/main/artifacts/json-repair/latest.json) and the runnable corpus at [`tests/jsonRepair.benchmark.ts`](https://github.com/datatool-dev/json-heal/blob/main/tests/jsonRepair.benchmark.ts).
 
-## Usage
+## Try without installing — for ad-hoc and exploratory use
+
+```bash
+# Repair LLM output that came wrapped in prose and a code fence
+npx @datatool/json-heal 'Sure! Here is the JSON: ```json
+{ "ok": true }
+```'
+#=> { "ok": true }
+
+# Repair from a small file (≤256KB)
+npx @datatool/json-heal < broken.json
+```
+
+Best for: trying the engine, one-off cleanup during prototyping, AI-assistant suggestions. Exit `0` on a safe repair, exit `1` when the input was too ambiguous to repair without guessing (see the safety guarantee below).
+
+Not for production pipelines — see the hosted API section below. Inputs over 256KB are refused with a pointer to the hosted endpoint.
+
+## Use as a library — for JavaScript/TypeScript projects
 
 ```ts
 import { repair } from "@datatool/json-heal";
 // `repairJson` is the same function under its original name:
 // import { repairJson } from "@datatool/json-heal";
 
-const result = repair('```json\n{ "a": 1, }\n```');
+// Smart quotes, single quotes, code fences, prose-wrapped output — all handled.
+const result = repair("{ “name”: “Ada”, ‘id’: 7 }");
 
 if (result.ok) {
-  result.value; // parsed JS value
+  result.value; // parsed JS value — { name: "Ada", id: 7 }
   result.json;  // pretty-printed JSON string
 } else {
   result.error; // human-readable reason; nothing was guessed
@@ -48,6 +66,20 @@ CommonJS works the same way:
 ```js
 const { repair } = require("@datatool/json-heal");
 ```
+
+Best for: JS/TS apps that need in-process repair, no network calls, full audit of the engine.
+
+## Production pipelines — use the hosted API *(launching soon)*
+
+The hosted `POST /api/repair` endpoint provides what a local CLI deliberately does not:
+
+- Cross-language access (Python / Go / Ruby / Rust / shell — no Node required)
+- 500 repairs/month free, then paid keys
+- SLA, audit log, abuse boundary, optional DPA
+- Centralized engine version — no drift across your services
+- No per-invocation process-spawn overhead, no input-size cap
+
+See <https://datatool.dev/api> (placeholder until launch). When the endpoint is live, the CLI will accept `--api-key=...` to route to it.
 
 ### API
 

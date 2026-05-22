@@ -1,14 +1,15 @@
 {
   "name": "@datatool/json-heal",
-  "version": "1.0.0",
-  "description": "Safe JSON repair — beats jsonrepair on the benchmark: 0 unsafe repairs, 0 valid-but-wrong outputs. Built for LLM output and runs anywhere.",
+  "version": "1.1.0",
+  "description": "Safe JSON repair — beats jsonrepair on the benchmark: 0 unsafe repairs, 0 valid-but-wrong outputs. Built for LLM output and runs anywhere, or as a CLI: npx @datatool/json-heal '...'.",
   "keywords": [
     "json",
     "repair",
     "heal",
     "parse",
     "llm-output",
-    "jsonrepair-alternative"
+    "jsonrepair-alternative",
+    "cli"
   ],
   "license": "MIT",
   "author": "Gregory Collins",
@@ -24,6 +25,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "json-heal": "./dist/cli.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -42,9 +46,13 @@
   },
   "scripts": {
     "build": "tsup",
+    "test": "node tests/cli.smoke.ts && node tests/jsonRepair.benchmark.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
+    "@types/node": "^22.19.19",
+    "jsonrepair": "^3.14.0",
+    "node-pty": "^1.0.0",
     "tsup": "^8.3.5",
     "typescript": "^5.9.3"
   },
